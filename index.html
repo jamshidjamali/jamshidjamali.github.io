@@ -602,6 +602,7 @@ window.JM_ASSETS = {"portrait":"data:image/webp;base64,UklGRo7yAABXRUJQVlA4IILyA
   function faDigits(s) { return String(s).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); }
   function n(v) { return lang === 'fa' ? faDigits(v) : String(v); }
   function has(v) { return v != null && String(v).trim() !== ''; }
+  function isFaMedia(it) { if (lang !== 'fa') return true; var tt = has(it.title_fa) ? it.title_fa : (has(it.title_en) ? it.title_en : ''); return /[\u0600-\u06FF]/.test(String(tt)); }
   function L(o, base) { var a = has(o[base + '_fa']) ? o[base + '_fa'] : '', b = has(o[base + '_en']) ? o[base + '_en'] : ''; return lang === 'fa' ? (a || b) : (b || a); }
   function byPos(a, b) { return (a.position || 0) - (b.position || 0); }
 
@@ -736,7 +737,7 @@ window.JM_ASSETS = {"portrait":"data:image/webp;base64,UklGRo7yAABXRUJQVlA4IILyA
     var bio = L(P, 'bio'); var firstP = (bio.split(/\n\s*\n/)[0] || '').trim(); if (firstP.length > 330) firstP = firstP.slice(0, 330).replace(/\s+\S*$/, '') + '…';
     var cs = roots().filter(function (s) { return s.slug === 'courses'; })[0];
     var lessons = cs ? kids(cs.id) : [];
-    var allMedia = mediaItems(ITEMS.filter(function (i) { return i.visible !== 0; }));
+    var allMedia = mediaItems(ITEMS.filter(function (i) { return i.visible !== 0; })).filter(isFaMedia);
     var AM = window.JM_ASSETS || {};
     var body = (firstP ? '<p class="lead hero-lead">' + e(firstP) + '</p>' : '') +
       '<div class="hero-cta"><a class="btn btn-gold" href="#/c/courses">' + e(t('ctaCourses')) + '</a><a class="btn btn-ghost" href="#/pub">' + e(t('ctaPubs')) + '</a></div>' +
@@ -879,6 +880,7 @@ window.JM_ASSETS = {"portrait":"data:image/webp;base64,UklGRo7yAABXRUJQVlA4IILyA
     if (mediaState.kind === 'audio') list = list.filter(function (i) { return i.kind === 'audio'; });
     else if (mediaState.kind === 'video') list = list.filter(function (i) { return i.kind === 'video'; });
     else list = list.filter(function (i) { return i.kind === 'audio' || i.kind === 'video'; });
+    list = list.filter(isFaMedia);
     var out = '<div class="cnt">' + e(lang === 'fa' ? 'نمایش' : 'Showing') + ' ' + n(list.length) + '</div>';
     if (!list.length) out += '<div class="emptybox">' + e(t('noMedia')) + '</div>';
     else {
@@ -1074,6 +1076,7 @@ window.JM_ASSETS = {"portrait":"data:image/webp;base64,UklGRo7yAABXRUJQVlA4IILyA
     lessons.forEach(function (c, idx) { order[c.id] = idx; });
     var list = ITEMS.filter(function (i) { return i.visible !== 0 && (i.kind === 'audio' || i.kind === 'video') && order[i.section_id] != null; });
     list.sort(function (a, b) { return (order[a.section_id] - order[b.section_id]) || byPos(a, b); });
+    if (isFaMedia(it)) list = list.filter(isFaMedia);
     var idx = -1;
     for (var k = 0; k < list.length; k++) if (list[k].id === it.id) { idx = k; break; }
     return { prev: idx > 0 ? list[idx - 1] : null, next: idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null, index: idx + 1, total: list.length };
