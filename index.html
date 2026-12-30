@@ -344,9 +344,9 @@ html[data-theme="dark"] .jw-await-chip{background:#2a2416;border-color:#5a4a26;c
 html[data-theme="dark"] .jw-ready-chip{background:#12261c;border-color:#255a3a;color:#7ad69c}
 .jw-lesson{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .jw-count{font-size:.82rem;color:var(--ink3)}
-.jw-playerbox{margin:18px 0 6px;border-radius:18px;overflow:hidden;background:#0b1626;border:1px solid var(--line);box-shadow:var(--shadow)}
-.jw-player{display:block;width:100%;max-height:72vh;background:#000;aspect-ratio:16/9}
-.jw-audiobox{display:flex;align-items:center;gap:16px;padding:20px 22px;background:linear-gradient(135deg,#10284a,#0d5b61);color:#f2f6fc}
+.jw-playerbox{margin:18px auto 6px;border-radius:18px;overflow:hidden;background:#0b1626;border:1px solid var(--line);box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.jw-player{display:block;width:auto;height:auto;max-width:100%;max-height:72vh;background:#000}
+.jw-audiobox{display:flex;align-items:center;gap:16px;padding:20px 22px;background:linear-gradient(135deg,#10284a,#0d5b61);color:#f2f6fc;width:100%;max-width:100%}
 .jw-art{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.7rem;flex:none}
 .jw-audio{flex:1;min-width:0;height:44px;color-scheme:dark}
 .jw-awaitbox{display:flex;gap:18px;align-items:flex-start;margin:18px 0 4px;padding:22px 24px;border-radius:18px;background:var(--surface);border:1px dashed var(--accent2);box-shadow:var(--shadow2)}
@@ -369,7 +369,7 @@ html[data-theme="dark"] .jw-ready-chip{background:#12261c;border-color:#255a3a;c
 .jw-navtxt{display:flex;flex-direction:column;min-width:0}
 .jw-navtxt small{font-size:.76rem;color:var(--ink3)}
 .jw-navtxt b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.65}
-@media(max-width:640px){.jw-nav{grid-template-columns:1fr}.jw-awaitbox{padding:18px;gap:12px}.jw-awaitit{display:none}.jw-awaitico{width:46px;height:46px;font-size:1.2rem}.jw-audiobox{padding:16px}.jw-art{width:48px;height:48px;font-size:1.3rem}}
+@media(max-width:640px){.jw-nav{grid-template-columns:1fr}.jw-awaitbox{padding:18px;gap:12px}.jw-awaitico{width:46px;height:46px;font-size:1.2rem}.jw-audiobox{padding:16px}.jw-art{width:48px;height:48px;font-size:1.3rem}}
 </style>
 </head>
 <body>
@@ -942,7 +942,7 @@ window.JM_ASSETS = {"portrait":"data:image/webp;base64,UklGRo7yAABXRUJQVlA4IILyA
     var out = '<div class="wrap">';
     out += '<div class="sec-head"><div class="kicker">' + e(t('profileKick')) + '</div><h1>' + e(L(sec, 'title')) + '</h1>' + (has(L(sec, 'subtitle')) ? '<p class="lead">' + e(L(sec, 'subtitle')) + '</p>' : '') + '</div>';
     out += '<div class="jmp-tabs" role="navigation" aria-label="' + e(t('profileKick')) + '">' +
-      '<button type="button" class="jmp-tab" data-jump="jm-p-about">' + e(t('jmpAbout')) + '</button>' +
+      '<button type="button" class="jmp-tab on" data-jump="jm-p-about">' + e(t('jmpAbout')) + '</button>' +
       (cvSec ? '<button type="button" class="jmp-tab" data-jump="jm-p-cv">' + e(t('jmpCv')) + '</button>' : '') +
       (ctSec ? '<button type="button" class="jmp-tab" data-jump="jm-p-contact">' + e(t('jmpContact')) + '</button>' : '') + '</div>';
     var bio = L(P, 'bio') || L(sec, 'body');
